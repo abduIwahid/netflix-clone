@@ -1,85 +1,64 @@
-The stack that is being used: React (custom hooks, context, portals), Firebase (Firestore/auth), Compound & Styled components!
+# Netflix Clone
 
-Hey! I finally finished this Netflix clone (took me more time than I expected 😅). My idea was to make everything static (movies, series, tv shows, ...) but then I found this really cool TMDB API which you can pull most popular movies, top rated shows, what's trending, collections, lists and muuuch more. Really worth checking the effort made.
+A Netflix-style streaming UI built with React while learning the framework.
+Sign up / sign in with Firebase Auth, pick a profile, and browse a catalogue
+of films and series stored in Firestore. A TMDB-powered row component with
+YouTube trailer playback is also included (see Notes).
 
-First use the <b>Firebase App</b> api key of your's as the project's api keys has been removed and you can add them in /lib/firebase.prod.js file and <b>tmdb</b> api key also needs to be changed, which is present in request.js file under the project directory.
+![Browse page](images/demo1.png)
 
-<img src="/images/demo1.png">
+![Profiles and details](images/demo2.png)
 
-<img src="/images/demo2.png">
+![Trailer player](images/demo3.png)
 
-With Youtube Trailers Embeded
+## Features
 
-<img src="/images/demo3.png">
+- Firebase Authentication — sign up, sign in, sign out, protected routes
+- Profile selection screen with multiple users
+- Marketing landing page — hero, jumbotron sections, FAQ accordion,
+  email opt-in form
+- Films and series catalogue loaded from Firestore (`useContent` hook),
+  seeded from `src/seed.js`
+- Fuzzy search across titles (Fuse.js)
+- Compound components + styled-components throughout
 
+## Tech stack
 
-# Getting Started with Create React App
+- React 17 (Create React App), React Router v5
+- Firebase 8 — Auth + Firestore
+- TMDB API via Axios
+- styled-components, Fuse.js, react-youtube, movie-trailer
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Getting started
 
-## Available Scripts
+```bash
+npm install
+npm start
+```
 
-In the project directory, you can run:
+The app runs at http://localhost:3000.
 
-### `npm start`
+### API keys
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+Add your own keys before running — the ones in the repo are placeholders:
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+1. **Firebase** — create a project at
+   [console.firebase.google.com](https://console.firebase.google.com), then put
+   your web app config in `src/lib/firebase.prod.js`.
+2. **TMDB** — get a free API key at
+   [themoviedb.org](https://www.themoviedb.org/settings/api) and replace
+   `API_KEY` in `src/request.js`.
 
-### `npm test`
+Seed the Firestore `films` and `series` collections once with
+`seedDatabase(firebase)` in `src/lib/firebase.prod.js` (currently commented
+out — running it twice duplicates the data).
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Notes
 
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Learning project, built from a tutorial base and extended with live TMDB
+  data. Not affiliated with Netflix.
+- `src/components/row.js` fetches live TMDB rows (Trending, Netflix
+  Originals, Top Rated, genre rows) and plays trailers via YouTube, but it is
+  not currently wired into any route — the browse page renders the
+  Firestore catalogue instead, and its card grid is commented out in
+  `src/containers/browse.js`.
