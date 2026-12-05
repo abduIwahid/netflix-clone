@@ -60,5 +60,5 @@ out — running it twice duplicates the data).
 - `src/components/row.js` fetches live TMDB rows (Trending, Netflix
   Originals, Top Rated, genre rows) and plays trailers via YouTube, but it is
   not currently wired into any route — the browse page renders the
-  Firestore catalogue instead, and its card grid is commented out in
-  `src/containers/browse.js`.
+  Firestore catalogue instead (card grid in `src/containers/browse.js`,
+  with a trailer player on each card).
