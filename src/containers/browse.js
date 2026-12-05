@@ -35,7 +35,7 @@ export function BrowseContainer({ slides }) {
 
     useEffect(() => {
         const fuse = new Fuse(slideRows, 
-            { keys: ['data.description', 'data,title', 'data.genre'], });
+            { keys: ['data.description', 'data.title', 'data.genre'], });
         const results = fuse.search(searchTerm).map(({ item }) => item);
 
         if(slideRows.length > 0 && searchTerm.length > 3 
@@ -81,7 +81,6 @@ export function BrowseContainer({ slides }) {
             </Header>
         
 
-
             
             {/* <Header src="joker1" dontShowOnSmallViewPort>
             <Header.Frame>
@@ -125,7 +124,7 @@ export function BrowseContainer({ slides }) {
             </Header.Feature>
             </Header> */}
 
-            {/* <Card.Group>
+            <Card.Group>
                 {slideRows.map((slideItem) => (
                     <Card key={`${category}-${slideItem.title.toLowerCase()}`}>
                         <Card.Title>{slideItem.title}</Card.Title>
@@ -150,8 +149,8 @@ export function BrowseContainer({ slides }) {
                         </Card.Feature>
                     </Card>
                 ))}
-            </Card.Group> */}
-            {/* <FooterContainer /> */}
+            </Card.Group>
+            <FooterContainer />
         </>
     ) : (
         <SelectProfileContainer user={user} setProfile={setProfile} />
